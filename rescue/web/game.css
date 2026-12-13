@@ -1,0 +1,152 @@
+html, body, #app {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: #101820;
+  color: #f4efe4;
+  font-family: "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+button { font: inherit; cursor: pointer; }
+h1 { font-size: clamp(46px, 7vw, 78px); line-height: 0.9; margin: 6px 0 10px; letter-spacing: -0.03em; }
+
+.stage {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  position: relative;
+  background: linear-gradient(#9ec0d2 0 46%, #1a6ea8 46% 70%, #0c3d64 70% 100%);
+  overflow: hidden;
+}
+.skyline { position: absolute; inset: 0; pointer-events: none; }
+.block {
+  position: absolute;
+  bottom: 30%;
+  width: 16vw;
+  height: 34vh;
+  background: #243140;
+  box-shadow: inset 0 0 0 10px #1b2733;
+}
+.block::before {
+  content: "";
+  position: absolute;
+  left: 18px;
+  top: 18px;
+  width: 12px;
+  height: 16px;
+  background: #d5e7f0;
+  box-shadow:
+    28px 0 #d5e7f0, 56px 0 #f0d48a, 84px 0 #d5e7f0,
+    0 32px #d5e7f0, 28px 32px #d5e7f0, 56px 32px #d5e7f0, 84px 32px #d5e7f0,
+    0 64px #f0d48a, 28px 64px #d5e7f0, 56px 64px #d5e7f0, 84px 64px #d5e7f0,
+    0 96px #d5e7f0, 28px 96px #d5e7f0, 56px 96px #d5e7f0, 84px 96px #f0d48a;
+}
+.tall { left: 8vw; height: 48vh; }
+.block:nth-child(2) { left: 30vw; height: 28vh; }
+.mid { right: 10vw; height: 40vh; }
+.tide {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 30%;
+  background: linear-gradient(rgba(120, 196, 232, 0.2), rgba(8, 40, 72, 0.55));
+}
+
+.splash {
+  position: relative;
+  z-index: 1;
+  width: min(760px, 94vw);
+  background: rgba(12, 18, 26, 0.88);
+  border: 3px solid #f0d48a;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+  padding: 28px 32px 26px;
+}
+.mark { margin: 0; letter-spacing: 0.16em; text-transform: uppercase; color: #f0d48a; font-size: 13px; }
+.mission { margin: 0 0 14px; font-size: 22px; color: #ffe7a8; }
+.hint { color: #c5d0da; margin: 12px 0 0; }
+.keyrow { display: flex; flex-wrap: wrap; gap: 8px 14px; margin-top: 8px; }
+kbd {
+  display: inline-block;
+  background: #1c2836;
+  color: white;
+  border: 2px solid #d5deE6;
+  border-bottom-width: 4px;
+  border-radius: 4px;
+  padding: 2px 7px;
+  font-family: inherit;
+}
+.start, .menu {
+  border: 3px solid #c8f5d6;
+  background: #1f8a4c;
+  color: white;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 12px 26px;
+  margin-top: 16px;
+  font-size: 20px;
+}
+.menu { margin: 0; font-size: 14px; padding: 8px 12px; letter-spacing: 0.08em; }
+
+.play { position: fixed; inset: 0; background: #101820; }
+#view { width: 100%; height: 100%; display: block; cursor: crosshair; background: #8ea8b8; image-rendering: pixelated; }
+.hud { pointer-events: none; position: absolute; inset: 0; }
+.hud button { pointer-events: auto; }
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px;
+}
+.stack { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.plate {
+  background: rgba(10, 16, 24, 0.82);
+  border: 2px solid rgba(240, 212, 138, 0.9);
+  padding: 8px 12px;
+  min-width: 220px;
+}
+.plate strong { display: block; font-size: 18px; margin: 2px 0; }
+.saved { font-size: 22px; font-weight: 700; color: #b6f0cc; }
+.flood { min-width: 260px; }
+.flood-line { font-weight: 700; color: #9fd4ff; margin-bottom: 6px; }
+#water-time { color: #d5e6f2; font-size: 13px; margin-top: 4px; }
+.bar { height: 12px; background: #1c2836; border: 1px solid #7ea4c0; overflow: hidden; }
+.bar span { display: block; height: 100%; width: 0; background: linear-gradient(#8fd4f8, #1d6eab); }
+#mini {
+  width: 128px;
+  height: 128px;
+  border: 2px solid #f0d48a;
+  background: #101820;
+  image-rendering: pixelated;
+}
+.dialogue, .banner {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(680px, 92vw);
+  text-align: center;
+  background: rgba(10, 16, 24, 0.88);
+  border: 2px solid rgba(240, 212, 138, 0.75);
+  padding: 10px 14px;
+}
+.dialogue { bottom: 78px; font-size: 18px; }
+.dialogue:empty { display: none; }
+.banner { bottom: 132px; }
+.dock {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  background: rgba(10, 16, 24, 0.92);
+  border-top: 2px solid rgba(240, 212, 138, 0.45);
+}
+.status { color: #b7c6d4; font-size: 12px; text-align: right; flex: 1; }
+.roster { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 4px; font-size: 18px; }
+.roster .ok { color: #8ee0ad; }
+.roster .bad { color: #ffb0a6; }

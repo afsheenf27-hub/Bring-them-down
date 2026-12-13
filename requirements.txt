@@ -1,0 +1,4 @@
+numpy==2.5.5
+Pillow==13.0.0
+onnx==1.23.2
+openvino==2026.5.0

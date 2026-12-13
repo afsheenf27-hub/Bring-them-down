@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Before the Rain — Ward 14</title>
+  <link rel="stylesheet" href="/game.css" />
+</head>
+<body>
+  <div class="sky-rain" aria-hidden="true"></div>
+  <div id="app"></div>
+
+  <dialog id="notes">
+    <form method="dialog">
+      <header>
+        <p class="kicker">Field notes</p>
+        <button value="close" aria-label="Close">Close</button>
+      </header>
+      <ul>
+        <li><b>Walk.</b> WASD moves you. The mouse looks. Arrows turn if you have not clicked the lane yet.</li>
+        <li><b>Blocked drain.</b> A mound sits on the grate at the end of the lane. Plant a crew.</li>
+        <li><b>Garbage on the kerb.</b> Bright bags off to the side. The bars are still a grate.</li>
+        <li><b>Standing water.</b> The lane drops into water and the dashes disappear.</li>
+        <li><b>Wet asphalt.</b> The dashes stay under your boots. It only shines. Do not spend a crew.</li>
+        <li><b>Blockage under the lip.</b> The bars look open until you are close. Leaves sit on the near lip. The scanner will call it clear.</li>
+      </ul>
+      <p class="fine">Two crews. Stand at the grate and press F. Walk back to the square and press Enter to send them. The scanner runs on this PC.</p>
+    </form>
+  </dialog>
+
+  <script src="/world.js"></script>
+  <script src="/game.js"></script>
+</body>
+</html>
