@@ -4,3 +4,5 @@ __pycache__/
 model/*.npz
 preview/
 kernel.errors.txt
+mind-maze/data/
+track2/data/

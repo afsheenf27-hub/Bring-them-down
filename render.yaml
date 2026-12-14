@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: clear-the-ward
+    runtime: python
+    buildCommand: pip install -r requirements-host.txt
+    startCommand: python -u mind-maze/server.py
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.10"
