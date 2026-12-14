@@ -45,9 +45,7 @@ The graph takes 17 numbers about the five city systems and the last room, and ou
 
 Initial screening wants a public link, this GitHub repo, and a demo video. The hosted game does not have to run OpenVINO. The laptop round is where you show OpenVINO offline.
 
-One way to host it is Render. Create a web service from this repo, set the start command to `python -u mind-maze/server.py`, and set the install command to `pip install -r requirements-host.txt`. Render sets `PORT`. The server listens on that port, serves the game, runs the tutor, and stores clears in SQLite.
-
-`requirements.txt` is the Intel laptop install, including OpenVINO. `requirements-host.txt` is the smaller cloud install.
+PythonAnywhere’s free Beginner account does not ask for a card. The public game is `host_app.py`. `requirements-host.txt` is the smaller install for that site. `requirements.txt` is the Intel laptop install, including OpenVINO.
 
 ## Lantern Hall (Track 2)
 
